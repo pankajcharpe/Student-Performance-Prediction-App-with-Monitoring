@@ -1,0 +1,208 @@
+Now it’s time to put your deep learning knowledge into practice through a carefully graded mini project, benchmarking classical and modern sequence models for sentiment analysis on text data. Prepare to preprocess real-world datasets, build and test neural architectures, and analyze their strengths and weaknesses in deployment scenarios.
+
+Mini Project: Student Performance Prediction App with Monitoring — Building a Deployable ML System End-to-End
+
+📝 Note: This is a graded assignment and contributes to your overall course evaluation. You will design and implement a fully functioning ML system that predicts student exam performance, tracks system usage through monitoring logs, and runs reliably inside a Docker container.
+
+📅 Deadline: You have two weeks to complete and submit your project. 
+
+Learning outcomes addressed:
+
+Build a reproducible ML pipeline for regression.
+Implement a Gradio-based prediction application.
+Log system behaviour and create custom monitoring summaries.
+Containerise ML apps using Docker best practices.
+Expose and visualise metrics using Prometheus and Grafana.
+Understand basic observability principles for ML systems.
+Objective: Develop, deploy, and monitor a complete machine-learning application that predicts a student’s final exam score based on behavioural features. Your system should:
+
+Train a reproducible regression model and persist it as a versioned artefact.
+Serve predictions through a Gradio web interface with real-time logging.
+Implement a monitoring dashboard showing system metrics and recent activity.
+Containerise the full application using Docker for portability and consistency.
+Expose Prometheus metrics and visualise them through a Grafana dashboard.
+This project simulates a production-grade ML workflow, emphasising reliability, traceability, and observability.
+
+What You’ll Learn:
+You will gain hands-on experience in:
+
+Building ML training scripts that save model artefacts for deployment.
+Designing a simple yet functional prediction interface using Gradio.
+Creating system monitoring via log files and summarised analytics.
+Containerising ML applications using best Docker practices.
+Running monitoring stacks (Prometheus + Grafana) to observe live application behaviour.
+Understanding the importance of reproducibility, consistency, and environment isolation.
+Files Provided:
+
+Kindly download the supporting files provided to complete the tasks to be performed. 
+
+Week 37 - Graded Mini Project - Template.pdfDownload Week 37 - Graded Mini Project - Template.pdf
+Dataset Provided
+
+You are given student_scores.csv (5,000 rows) stored under data/. It includes:
+
+StudyHours (1–9 hours/day): Average daily study time.
+PreviousScore (30–95): Prior exam performance.
+SleepHours (5–8 hours/day): Average sleep duration.
+FinalScore (0–100): True final exam score, generated via a realistic noisy formula.
+ 
+
+Folder Structure (Required)
+
+student_performance_project/
+
+│
+
+├── data/
+
+│   └── student_scores.csv
+
+├── model/
+
+│   └── model.pkl
+
+├── app/
+
+│   ├── train.py
+
+│   ├── app.py
+
+│   ├── requirements.txt
+
+│   ├── Dockerfile
+
+│   └── logs.txt (auto-created)
+
+└── README.md
+
+ 
+
+Your Project Tasks: 
+
+Phase 1 — Model Training
+
+Build the training pipeline inside train.py:
+
+Load student_scores.csv.
+• Select StudyHours, PreviousScore, SleepHours as features.
+• Train a LinearRegression model (scikit-learn).
+• Save the model as model/model.pkl using joblib.
+• Ensure paths are relative so training is reproducible.
+Run locally using:
+
+python train.py
+
+Phase 2 — Gradio Application Development
+
+Create app.py to serve predictions:
+
+Your Gradio app must:
+
+Load the pre-trained model.pkl.
+• Accept 3 inputs: StudyHours, PreviousScore, SleepHours.
+• Predict the FinalScore.
+• Log each prediction with timestamp, inputs, and output into logs.txt.
+Two-Tab UI Requirement:
+
+Predict Score
+Simple form with three numeric inputs
+Display predicted score
+Monitoring Dashboard
+Total predictions so far
+Average predicted score
+Last 10 log entries
+Alerts (e.g., unusually high predictions, low inputs, or missing model)
+The dashboard demonstrates the basics of monitoring and observability in an ML system.
+
+Phase 3 — Dependencies File
+
+Create requirements.txt containing:
+
+gradio
+
+pandas
+
+scikit-learn
+
+joblib
+
+Follow good practice: pin versions if necessary for reproducibility.
+
+Phase 4 — Dockerisation
+
+Write a Dockerfile that:
+
+Uses python:3.10-slim
+Copies application, model, and requirements
+Installs Python dependencies
+Exposes the required port
+Runs the Gradio app
+Commands:
+docker build -t student-performance-app .
+
+docker run -p 7860:7860 student-performance-app
+
+This step ensures environment consistency — the model behaves the same everywhere, reflecting the week’s learning objectives.
+
+Phase 5 — Monitoring with Prometheus & Grafana
+
+You must:
+
+Run your ML application such that Prometheus can scrape metrics.
+Start Prometheus using the provided configuration file.
+Verify the ML app appears as an active target.
+Query metrics to inspect application health.
+Launch Grafana and add Prometheus as a data source.
+Build a simple dashboard visualising:
+request counts
+average predictions over time
+model latency (if instrumented)
+system-level Prometheus metrics
+This completes an end-to-end observability loop.
+
+ 
+
+Deliverables
+
+Full Project Folder
+Include all files:
+
+train.py
+app.py
+requirements.txt
+Dockerfile
+model/model.pkl
+data/student_scores.csv
+logs.txt (auto-generated)
+Screenshots
+You must provide:
+
+Web app prediction screenshot
+Prometheus target screenshot
+Grafana dashboard screenshot
+Docker build and run screenshots
+Monitoring log file (logs.txt) showing app activity
+ 
+
+README.md
+Summarise:
+
+How to run training and app
+How monitoring works
+Docker build/run instructions
+Any assumptions or limitations
+ 
+
+Submission Guidelines
+
+Submit a PDF of your completed project using the provided template:
+File name: Week 37_Graded Mini Project_[Your Last Name].pdf.
+Ensure your submission includes:
+All preprocessing and modelling steps
+App screenshots
+Docker commands and outputs
+Monitoring results (Prometheus + Grafana)
+Clear explanation of your workflow and findings
+Submit via the Start Assignment button and upload your final document.
+Click Submit Assignment after uploading.
+Your submission will be considered complete ONLY if it follows the template, addresses all project tasks clearly, and is submitted on time in the correct format.

@@ -1,0 +1,5 @@
+[2026-05-13 12:22:35] Inputs: StudyHours=7, PreviousScore=80, SleepHours=7 -> Predicted FinalScore=82.89
+[2026-05-13 12:22:35] Inputs: StudyHours=3, PreviousScore=45, SleepHours=5 -> Predicted FinalScore=46.21
+[2026-05-13 12:22:35] Inputs: StudyHours=9, PreviousScore=90, SleepHours=8 -> Predicted FinalScore=96.76
+[2026-05-13 12:22:35] Inputs: StudyHours=1, PreviousScore=30, SleepHours=5 -> Predicted FinalScore=31.31
+[2026-05-13 12:22:35] Inputs: StudyHours=5, PreviousScore=60, SleepHours=6 -> Predicted FinalScore=63.06

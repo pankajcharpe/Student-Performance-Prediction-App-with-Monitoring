@@ -1,0 +1,31 @@
+# Docker Compose for Student Performance App + Prometheus + Grafana
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    ports:
+      - "7860:7860"   # Gradio UI
+      - "8000:8000"   # Prometheus metrics endpoint
+    volumes:
+      - ./app/logs.txt:/project/app/logs.txt
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
